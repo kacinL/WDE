@@ -1,28 +1,16 @@
-import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowRight, BadgePercent, ShoppingCart, Trash2, X } from 'lucide-react'
+import { ArrowRight, ShoppingCart, Trash2 } from 'lucide-react'
 import { ProductImage } from '../components/ProductArt'
 import { QuantityStepper } from '../components/ui'
 import { useCart } from '../context/CartContext'
 import { FREE_SHIPPING_MIN } from '../data/shop'
 import { useAuth } from '../context/AuthContext'
-import { formatRupiah, inputClass } from '../utils/format'
+import { formatRupiah } from '../utils/format'
 
 export default function Cart() {
   const cart = useCart()
   const { user } = useAuth()
   const navigate = useNavigate()
-  const [code, setCode] = useState('')
-  const [promoMsg, setPromoMsg] = useState(null)
-
-  const submitPromo = (e) => {
-    e.preventDefault()
-    if (!code.trim()) return
-    const res = cart.applyPromo(code)
-    setPromoMsg(res)
-    if (res.ok) setCode('')
-  }
-
   const checkout = () => navigate(user ? '/checkout' : '/login?redirect=/checkout')
 
   if (!cart.items.length) {
@@ -51,7 +39,7 @@ export default function Cart() {
           <h1 className="font-serif text-4xl font-semibold sm:text-5xl">Keranjang Belanja</h1>
           <p className="mt-1 text-muted">({cart.count} produk)</p>
         </div>
-        <Link to="/shop" className="font-semibold text-olive-700 hover:text-terracotta-600">
+        <Link to="/shop" className="font-semibold text-olive-700">
           Lanjut Belanja →
         </Link>
       </div>
@@ -67,7 +55,7 @@ export default function Cart() {
               <div className="flex min-w-0 flex-1 flex-col">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <Link to={`/produk/${item.product.slug}`} className="font-serif text-lg leading-snug font-semibold hover:text-olive-700 sm:text-xl">
+                    <Link to={`/produk/${item.product.slug}`} className="font-serif text-lg leading-snug font-semibold sm:text-xl">
                       {item.product.name}
                     </Link>
                     <p className="mt-1 text-sm text-muted">{formatRupiah(item.product.price)}</p>
@@ -83,7 +71,7 @@ export default function Cart() {
                     <QuantityStepper size="sm" value={item.qty} onChange={(v) => cart.updateQty(item.key, v)} />
                     <button
                       onClick={() => cart.removeItem(item.key)}
-                      className="rounded-full p-2 text-muted transition hover:bg-terracotta-300/20 hover:text-terracotta-600"
+                      className="rounded-full p-2 text-muted"
                       aria-label={`Hapus ${item.product.name}`}
                     >
                       <Trash2 className="size-[18px]" strokeWidth={1.5} />
@@ -108,12 +96,6 @@ export default function Cart() {
                 <dt className="text-muted">Ongkos Kirim</dt>
                 <dd className="font-semibold">{cart.shipping ? formatRupiah(cart.shipping) : 'Gratis'}</dd>
               </div>
-              {cart.discount > 0 && (
-                <div className="flex justify-between text-olive-700">
-                  <dt>Diskon ({cart.promo})</dt>
-                  <dd className="font-semibold">−{formatRupiah(cart.discount)}</dd>
-                </div>
-              )}
             </dl>
             {toFree > 0 && (
               <p className="mt-4 rounded-xl bg-cream-200 px-4 py-2.5 text-xs text-olive-800">
@@ -127,40 +109,6 @@ export default function Cart() {
             <button onClick={checkout} className="btn-primary mt-6 w-full py-4 text-base">
               Checkout <ArrowRight className="size-4" strokeWidth={1.5} />
             </button>
-          </div>
-
-          {/* Kode promo */}
-          <div className="card p-6">
-            <h3 className="flex items-center gap-2 font-serif text-lg font-semibold">
-              <BadgePercent className="size-5 text-terracotta-500" strokeWidth={1.5} /> Punya kode promo?
-            </h3>
-            {cart.promo && cart.discount > 0 ? (
-              <div className="mt-4 flex items-center justify-between rounded-xl bg-olive-600/10 px-4 py-3 text-sm">
-                <span>
-                  <b>{cart.promo}</b> — {cart.promoInfo.label}
-                </span>
-                <button onClick={() => { cart.removePromo(); setPromoMsg(null) }} className="rounded-full p-1 hover:bg-olive-600/10" aria-label="Hapus kode promo">
-                  <X className="size-4" strokeWidth={1.5} />
-                </button>
-              </div>
-            ) : (
-              <form onSubmit={submitPromo} className="mt-4 flex gap-2">
-                <input
-                  value={code}
-                  onChange={(e) => setCode(e.target.value)}
-                  placeholder="Masukkan kode"
-                  className={inputClass(promoMsg && !promoMsg.ok, 'uppercase placeholder:normal-case')}
-                  aria-label="Kode promo"
-                />
-                <button type="submit" className="btn-secondary shrink-0 px-5">
-                  Gunakan
-                </button>
-              </form>
-            )}
-            {promoMsg && (
-              <p className={`mt-2 text-xs ${promoMsg.ok ? 'text-olive-700' : 'text-terracotta-600'}`}>{promoMsg.message}</p>
-            )}
-            <p className="mt-3 text-xs text-muted">Coba: TANGANKITA10 atau KADOUNIK</p>
           </div>
         </div>
       </div>

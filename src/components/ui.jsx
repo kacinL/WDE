@@ -30,7 +30,7 @@ export function QuantityStepper({ value, onChange, min = 1, max = 99, size = 'md
         type="button"
         onClick={() => onChange(Math.max(min, value - 1))}
         disabled={value <= min}
-        className={`${btn} flex items-center justify-center rounded-full text-olive-700 transition hover:bg-cream-200 disabled:opacity-40`}
+        className={`${btn} flex items-center justify-center rounded-full text-olive-700 disabled:opacity-40`}
         aria-label="Kurangi jumlah"
       >
         <Minus className="size-4" strokeWidth={1.5} />
@@ -42,7 +42,7 @@ export function QuantityStepper({ value, onChange, min = 1, max = 99, size = 'md
         type="button"
         onClick={() => onChange(Math.min(max, value + 1))}
         disabled={value >= max}
-        className={`${btn} flex items-center justify-center rounded-full text-olive-700 transition hover:bg-cream-200 disabled:opacity-40`}
+        className={`${btn} flex items-center justify-center rounded-full text-olive-700 disabled:opacity-40`}
         aria-label="Tambah jumlah"
       >
         <Plus className="size-4" strokeWidth={1.5} />
@@ -90,7 +90,7 @@ export function Breadcrumb({ items }) {
         <span key={i} className="flex items-center gap-1">
           {i > 0 && <ChevronRight className="size-3.5" strokeWidth={1.5} />}
           {it.to ? (
-            <Link to={it.to} className="hover:text-olive-700">
+            <Link to={it.to}>
               {it.label}
             </Link>
           ) : (
@@ -111,7 +111,7 @@ export function SectionHeader({ title, subtitle, linkTo, linkLabel = 'Lihat Semu
         {subtitle && <p className="mt-1 text-sm text-muted">{subtitle}</p>}
       </div>
       {linkTo && (
-        <Link to={linkTo} className="shrink-0 text-sm font-semibold text-olive-700 hover:text-terracotta-600">
+        <Link to={linkTo} className="shrink-0 text-sm font-semibold text-olive-700">
           {linkLabel} →
         </Link>
       )}

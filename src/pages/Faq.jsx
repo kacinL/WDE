@@ -35,7 +35,7 @@ function Item({ q, a }) {
     <div className="border-b border-cream-300">
       <button onClick={() => setOpen((o) => !o)} className="flex w-full items-center justify-between gap-4 py-5 text-left" aria-expanded={open}>
         <span className="font-medium">{q}</span>
-        <ChevronDown className={`size-5 shrink-0 text-olive-600 transition ${open ? 'rotate-180' : ''}`} strokeWidth={1.5} />
+        <ChevronDown className={`size-5 shrink-0 text-olive-600 ${open ? 'rotate-180' : ''}`} strokeWidth={1.5} />
       </button>
       {open && <p className="pb-5 text-sm leading-relaxed text-muted">{a}</p>}
     </div>
@@ -66,7 +66,7 @@ export default function Faq() {
           <a href="https://wa.me/6281234567890" target="_blank" rel="noreferrer" className="btn-secondary mt-5 w-full">
             Chat WhatsApp
           </a>
-          <Link to="/pengiriman" className="mt-3 block text-center text-sm font-medium text-olive-700 hover:text-terracotta-600">
+          <Link to="/pengiriman" className="mt-3 block text-center text-sm font-medium text-olive-700">
             Info pengiriman →
           </Link>
         </aside>

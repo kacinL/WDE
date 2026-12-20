@@ -3,15 +3,12 @@ import { ArrowRight, HandHeart, Leaf, ShieldCheck, Store, TrendingDown, Users } 
 import { PageBanner } from '../components/ui'
 import { ProductImage } from '../components/ProductArt'
 import { products } from '../data/products'
-import { initials } from '../utils/format'
 
 const values = [
   { Icon: HandHeart, title: 'Personal & bermakna', text: 'Setiap karya dibuat satu per satu, sehingga cocok menjadi kado yang tak pasaran.' },
   { Icon: ShieldCheck, title: 'Transparan & terpercaya', text: 'Foto, bahan, ukuran, harga, dan estimasi pengiriman ditampilkan dengan jelas. Transaksi tercatat di website.' },
   { Icon: Leaf, title: 'Lokal & berkelanjutan', text: 'Bahan alami dan pengrajin lokal — setiap pembelian ikut menjaga budaya kerajinan Nusantara.' },
 ]
-
-const team = ['Delson Giovan Gori', 'Raynn Shawn Sukirman', 'Ricky Lau Sudirman', 'Vegen Fendianto']
 
 export default function About() {
   return (
@@ -86,24 +83,6 @@ export default function About() {
               <p className="mx-auto mt-2 max-w-xs text-sm leading-relaxed text-muted">{text}</p>
             </div>
           ))}
-        </div>
-      </section>
-
-      {/* Tim */}
-      <section className="container-page pt-16">
-        <div className="rounded-3xl bg-cream-200 px-6 py-12 sm:px-12">
-          <h2 className="section-title text-center">Tim di Balik TanganKita</h2>
-          <p className="mt-2 text-center text-sm text-muted">Kelompok 10 (LB11) — Web Design Essentials</p>
-          <div className="mt-10 grid grid-cols-2 gap-6 md:grid-cols-4">
-            {team.map((name) => (
-              <div key={name} className="text-center">
-                <span className="mx-auto flex size-20 items-center justify-center rounded-full bg-olive-600 font-serif text-2xl font-semibold text-cream-50">
-                  {initials(name)}
-                </span>
-                <p className="mt-3 font-semibold">{name}</p>
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 

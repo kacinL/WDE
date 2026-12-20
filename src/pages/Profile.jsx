@@ -36,8 +36,8 @@ export default function Profile() {
               <button
                 key={id}
                 onClick={() => setParams({ tab: id })}
-                className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${
-                  tab === id ? 'bg-cream-200 text-olive-800' : 'text-ink hover:bg-cream-100'
+                className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium ${
+                  tab === id ? 'bg-cream-200 text-olive-800' : 'text-ink'
                 }`}
               >
                 <Icon className="size-[18px]" strokeWidth={1.5} />
@@ -51,7 +51,7 @@ export default function Profile() {
                 logout()
                 navigate('/')
               }}
-              className="mt-1 flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-terracotta-600 transition hover:bg-terracotta-300/15"
+              className="mt-1 flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-terracotta-600"
             >
               <LogOut className="size-[18px]" strokeWidth={1.5} /> Keluar
             </button>
@@ -163,7 +163,7 @@ function Orders({ orders }) {
           <ul className="mt-4 space-y-2 text-sm">
             {o.items.map((it, i) => (
               <li key={i} className="flex justify-between gap-3">
-                <Link to={`/produk/${it.slug}`} className="hover:text-olive-700">
+                <Link to={`/produk/${it.slug}`}>
                   {it.qty} × {it.name} <span className="text-muted">({it.color})</span>
                 </Link>
                 <span className="shrink-0">{formatRupiah(it.price * it.qty)}</span>

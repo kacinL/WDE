@@ -21,13 +21,13 @@ export default function ProductCard({ product }) {
   return (
     <Link
       to={`/produk/${product.slug}`}
-      className="group card flex flex-col overflow-hidden transition duration-300 hover:-translate-y-1 hover:shadow-card-hover"
+      className="card flex flex-col overflow-hidden"
     >
       <div className="relative aspect-square overflow-hidden bg-cream-200">
-        <ProductImage product={product} className="h-full w-full transition duration-500 group-hover:scale-105" />
+        <ProductImage product={product} className="h-full w-full" />
         <button
           onClick={quickAdd}
-          className="absolute right-3 bottom-3 flex size-10 items-center justify-center rounded-full bg-terracotta-500 text-white opacity-0 shadow-card transition group-hover:opacity-100 hover:bg-terracotta-600 focus:opacity-100"
+          className="absolute right-3 bottom-3 flex size-10 items-center justify-center rounded-full bg-terracotta-500 text-white shadow-card"
           aria-label={`Tambah ${product.name} ke keranjang`}
         >
           <ShoppingBag className="size-[18px]" strokeWidth={1.5} />

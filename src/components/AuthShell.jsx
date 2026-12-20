@@ -38,7 +38,7 @@ export function SocialButtons({ label, onSelect }) {
             key={name}
             type="button"
             onClick={() => onSelect(name)}
-            className="flex size-14 items-center justify-center rounded-full border border-cream-300 bg-white text-ink transition hover:-translate-y-0.5 hover:shadow-card"
+            className="flex size-14 items-center justify-center rounded-full border border-cream-300 bg-white text-ink"
             aria-label={`Lanjut dengan ${name}`}
             title={name}
           >

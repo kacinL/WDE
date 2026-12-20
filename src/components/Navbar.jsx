@@ -34,8 +34,8 @@ export default function Navbar() {
   const minimal = pathname === '/login' || pathname === '/daftar'
 
   const linkCls = ({ isActive }) =>
-    `rounded-full px-4 py-2 text-sm font-medium transition ${
-      isActive ? 'bg-olive-600 text-cream-50' : 'text-ink hover:bg-cream-200 hover:text-olive-700'
+    `rounded-full px-4 py-2 text-sm font-medium ${
+      isActive ? 'bg-olive-600 text-cream-50' : 'text-ink'
     }`
 
   return (
@@ -56,7 +56,7 @@ export default function Navbar() {
             <>
               <Link
                 to="/keranjang"
-                className="relative flex size-11 items-center justify-center rounded-full text-ink transition hover:bg-cream-200"
+                className="relative flex size-11 items-center justify-center rounded-full text-ink"
                 aria-label={`Keranjang belanja, ${count} barang`}
               >
                 <ShoppingCart className="size-[22px]" strokeWidth={1.5} />
@@ -69,14 +69,14 @@ export default function Navbar() {
               {user ? (
                 <Link
                   to="/profil"
-                  className="flex size-10 items-center justify-center rounded-full bg-olive-600 text-sm font-semibold text-cream-50 ring-2 ring-cream-50 transition hover:bg-olive-700"
+                  className="flex size-10 items-center justify-center rounded-full bg-olive-600 text-sm font-semibold text-cream-50 ring-2 ring-cream-50"
                   aria-label="Profil saya"
                   title={user.name}
                 >
                   {initials(user.name)}
                 </Link>
               ) : (
-                <Link to="/login" className="hidden items-center gap-2 rounded-full border border-olive-600 px-4 py-2 text-sm font-semibold text-olive-700 transition hover:bg-olive-600 hover:text-cream-50 sm:inline-flex">
+                <Link to="/login" className="hidden items-center gap-2 rounded-full border border-olive-600 px-4 py-2 text-sm font-semibold text-olive-700 sm:inline-flex">
                   <UserRound className="size-4" strokeWidth={1.5} />
                   Masuk
                 </Link>
@@ -84,7 +84,7 @@ export default function Navbar() {
             </>
           )}
           <button
-            className="flex size-11 items-center justify-center rounded-full hover:bg-cream-200 md:hidden"
+            className="flex size-11 items-center justify-center rounded-full md:hidden"
             onClick={() => setOpen((o) => !o)}
             aria-label={open ? 'Tutup menu' : 'Buka menu'}
             aria-expanded={open}

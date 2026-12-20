@@ -43,7 +43,7 @@ export default function Home() {
               </Link>
               <Link
                 to="/request-design"
-                className="btn border border-cream-200/50 px-8 py-3.5 text-base text-cream-50 hover:bg-cream-50 hover:text-olive-700"
+                className="btn border border-cream-200/50 px-8 py-3.5 text-base text-cream-50"
               >
                 Request Desain
               </Link>
@@ -97,8 +97,8 @@ export default function Home() {
         <SectionHeader title="Kategori" subtitle="Jelajahi kerajinan berdasarkan tekniknya" linkTo="/shop" />
         <div className="grid grid-cols-4 gap-x-4 gap-y-6 sm:grid-cols-8">
           {categories.map((c) => (
-            <Link key={c.slug} to={`/shop?kategori=${c.slug}`} className="group flex flex-col items-center gap-3 text-center">
-              <span className="flex size-16 items-center justify-center rounded-full bg-cream-50 text-olive-700 shadow-card transition duration-300 group-hover:-translate-y-1 group-hover:bg-olive-600 group-hover:text-cream-50 sm:size-20">
+            <Link key={c.slug} to={`/shop?kategori=${c.slug}`} className="flex flex-col items-center gap-3 text-center">
+              <span className="flex size-16 items-center justify-center rounded-full bg-cream-50 text-olive-700 shadow-card sm:size-20">
                 <CategoryIcon slug={c.slug} className="size-7 sm:size-8" />
               </span>
               <span className="text-xs font-medium text-ink sm:text-sm">{c.name}</span>

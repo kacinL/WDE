@@ -25,7 +25,7 @@ export function ToastProvider({ children }) {
             <span>{t.message}</span>
             <button
               onClick={() => setToasts((all) => all.filter((x) => x.id !== t.id))}
-              className="rounded-full p-1 hover:bg-white/10"
+              className="rounded-full p-1"
               aria-label="Tutup notifikasi"
             >
               <X className="size-4" strokeWidth={1.5} />

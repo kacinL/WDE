@@ -45,7 +45,7 @@ export default function Register() {
       footer={
         <>
           Sudah punya akun?{' '}
-          <Link to="/login" className="font-semibold text-terracotta-600 hover:underline">
+          <Link to="/login" className="font-semibold text-terracotta-600">
             Login di sini
           </Link>
         </>
@@ -78,7 +78,7 @@ export default function Register() {
             <button
               type="button"
               onClick={() => setShowPw((s) => !s)}
-              className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1.5 text-muted hover:text-ink"
+              className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1.5 text-muted"
               aria-label={showPw ? 'Sembunyikan password' : 'Tampilkan password'}
             >
               {showPw ? <EyeOff className="size-[18px]" strokeWidth={1.5} /> : <Eye className="size-[18px]" strokeWidth={1.5} />}

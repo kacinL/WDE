@@ -66,8 +66,8 @@ function ProductView({ product }) {
               <button
                 key={v}
                 onClick={() => setView(v)}
-                className={`size-20 shrink-0 overflow-hidden rounded-xl transition sm:size-24 ${
-                  view === v ? 'ring-2 ring-olive-600 ring-offset-2 ring-offset-cream-100' : 'opacity-70 hover:opacity-100'
+                className={`size-20 shrink-0 overflow-hidden rounded-xl sm:size-24 ${
+                  view === v ? 'ring-2 ring-olive-600 ring-offset-2 ring-offset-cream-100' : 'opacity-70'
                 }`}
                 aria-label={`Lihat gambar ${v + 1}`}
               >
@@ -86,7 +86,7 @@ function ProductView({ product }) {
           <h1 className="mt-2 font-serif text-4xl leading-tight font-semibold sm:text-5xl">{product.name}</h1>
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
             <StarRating value={product.rating} showValue />
-            <button onClick={() => setTab('ulasan')} className="underline-offset-4 hover:text-olive-700 hover:underline">
+            <button onClick={() => setTab('ulasan')} className="underline-offset-4">
               {product.reviews} ulasan
             </button>
             <span>•</span>
@@ -111,8 +111,8 @@ function ProductView({ product }) {
                 <button
                   key={c.name}
                   onClick={() => setColor(c)}
-                  className={`size-11 rounded-full border border-ink/10 transition ${
-                    color.name === c.name ? 'ring-2 ring-olive-600 ring-offset-2 ring-offset-cream-100' : 'hover:scale-110'
+                  className={`size-11 rounded-full border border-ink/10 ${
+                    color.name === c.name ? 'ring-2 ring-olive-600 ring-offset-2 ring-offset-cream-100' : ''
                   }`}
                   style={{ backgroundColor: c.hex }}
                   aria-label={`Warna ${c.name}`}
@@ -167,8 +167,8 @@ function ProductView({ product }) {
               role="tab"
               aria-selected={tab === t.id}
               onClick={() => setTab(t.id)}
-              className={`-mb-px border-b-2 px-5 py-3 font-serif text-lg whitespace-nowrap transition ${
-                tab === t.id ? 'border-terracotta-500 font-semibold text-ink' : 'border-transparent text-muted hover:text-ink'
+              className={`-mb-px border-b-2 px-5 py-3 font-serif text-lg whitespace-nowrap ${
+                tab === t.id ? 'border-terracotta-500 font-semibold text-ink' : 'border-transparent text-muted'
               }`}
             >
               {t.label}
@@ -257,7 +257,7 @@ function ProductView({ product }) {
 
       <p className="mt-10 text-center text-sm text-muted">
         Ingin versi custom dari produk ini?{' '}
-        <Link to="/request-design" className="font-semibold text-terracotta-600 hover:underline">
+        <Link to="/request-design" className="font-semibold text-terracotta-600">
           Ajukan Request Design
         </Link>
       </p>

@@ -40,7 +40,7 @@ export default function Login() {
       footer={
         <>
           Belum punya akun?{' '}
-          <Link to={`/daftar${params.get('redirect') ? `?redirect=${encodeURIComponent(redirect)}` : ''}`} className="font-semibold text-terracotta-600 hover:underline">
+          <Link to={`/daftar${params.get('redirect') ? `?redirect=${encodeURIComponent(redirect)}` : ''}`} className="font-semibold text-terracotta-600">
             Daftar di sini
           </Link>
         </>
@@ -80,7 +80,7 @@ export default function Login() {
             <button
               type="button"
               onClick={() => setShowPw((s) => !s)}
-              className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1.5 text-muted hover:text-ink"
+              className="absolute top-1/2 right-3 -translate-y-1/2 rounded-full p-1.5 text-muted"
               aria-label={showPw ? 'Sembunyikan password' : 'Tampilkan password'}
             >
               {showPw ? <EyeOff className="size-[18px]" strokeWidth={1.5} /> : <Eye className="size-[18px]" strokeWidth={1.5} />}
@@ -92,7 +92,7 @@ export default function Login() {
             <input type="checkbox" checked={form.remember} onChange={set('remember')} className="size-4 accent-olive-600" />
             Ingat saya
           </label>
-          <button type="button" className="font-medium text-olive-700 hover:text-terracotta-600" onClick={() => setServerError('Fitur reset password akan dikirim ke email kamu (belum aktif di prototipe).')}>
+          <button type="button" className="font-medium text-olive-700" onClick={() => setServerError('Fitur reset password akan dikirim ke email kamu (belum aktif di prototipe).')}>
             Lupa password?
           </button>
         </div>

@@ -26,7 +26,7 @@ const sorts = [
 
 function Checkbox({ checked, onChange, children }) {
   return (
-    <label className="flex cursor-pointer items-center gap-3 rounded-lg py-1.5 text-sm text-ink hover:text-olive-700">
+    <label className="flex cursor-pointer items-center gap-3 rounded-lg py-1.5 text-sm text-ink">
       <input
         type="checkbox"
         checked={checked}
@@ -229,7 +229,7 @@ export default function Shop() {
                 <button
                   onClick={() => goPage(current - 1)}
                   disabled={current === 1}
-                  className="flex size-11 items-center justify-center rounded-full border border-cream-300 hover:bg-cream-200 disabled:opacity-40"
+                  className="flex size-11 items-center justify-center rounded-full border border-cream-300 disabled:opacity-40"
                   aria-label="Halaman sebelumnya"
                 >
                   <ChevronLeft className="size-4" strokeWidth={1.5} />
@@ -239,8 +239,8 @@ export default function Shop() {
                     key={n}
                     onClick={() => goPage(n)}
                     aria-current={n === current ? 'page' : undefined}
-                    className={`size-11 rounded-full text-sm font-semibold transition ${
-                      n === current ? 'bg-olive-600 text-cream-50' : 'border border-cream-300 hover:bg-cream-200'
+                    className={`size-11 rounded-full text-sm font-semibold ${
+                      n === current ? 'bg-olive-600 text-cream-50' : 'border border-cream-300'
                     }`}
                   >
                     {n}
@@ -249,7 +249,7 @@ export default function Shop() {
                 <button
                   onClick={() => goPage(current + 1)}
                   disabled={current === totalPages}
-                  className="flex size-11 items-center justify-center rounded-full border border-cream-300 hover:bg-cream-200 disabled:opacity-40"
+                  className="flex size-11 items-center justify-center rounded-full border border-cream-300 disabled:opacity-40"
                   aria-label="Halaman berikutnya"
                 >
                   <ChevronRight className="size-4" strokeWidth={1.5} />
@@ -267,7 +267,7 @@ export default function Shop() {
           <div className="absolute inset-y-0 left-0 w-[85%] max-w-sm overflow-y-auto bg-cream-100 p-6 shadow-card-hover">
             <div className="mb-6 flex items-center justify-between">
               <h2 className="font-serif text-2xl font-semibold">Filter</h2>
-              <button onClick={() => setShowFilter(false)} className="rounded-full p-2 hover:bg-cream-200" aria-label="Tutup filter">
+              <button onClick={() => setShowFilter(false)} className="rounded-full p-2" aria-label="Tutup filter">
                 <X className="size-5" strokeWidth={1.5} />
               </button>
             </div>

@@ -148,8 +148,8 @@ export default function RequestDesign() {
                   {categories.map((c) => (
                     <label
                       key={c.slug}
-                      className={`flex cursor-pointer flex-col items-center gap-2 rounded-2xl border p-4 text-center text-sm transition ${
-                        form.category === c.slug ? 'border-olive-600 bg-olive-600 text-cream-50' : 'border-cream-300 bg-white hover:border-olive-400'
+                      className={`flex cursor-pointer flex-col items-center gap-2 rounded-2xl border p-4 text-center text-sm ${
+                        form.category === c.slug ? 'border-olive-600 bg-olive-600 text-cream-50' : 'border-cream-300 bg-white'
                       }`}
                     >
                       <input type="radio" name="category" value={c.slug} checked={form.category === c.slug} onChange={set('category')} className="sr-only" />
@@ -209,7 +209,7 @@ export default function RequestDesign() {
                       <button
                         type="button"
                         onClick={() => setFiles(files.filter((_, j) => j !== i))}
-                        className="absolute top-2 right-2 rounded-full bg-ink/60 p-1 text-white hover:bg-ink"
+                        className="absolute top-2 right-2 rounded-full bg-ink/60 p-1 text-white"
                         aria-label={`Hapus ${f.name}`}
                       >
                         <X className="size-3.5" strokeWidth={2} />
@@ -217,7 +217,7 @@ export default function RequestDesign() {
                     </div>
                   ))}
                   {files.length < 4 && (
-                    <label className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-cream-400 bg-white text-center text-xs text-muted transition hover:border-olive-500 hover:text-olive-700">
+                    <label className="flex aspect-square cursor-pointer flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-cream-400 bg-white text-center text-xs text-muted">
                       <ImagePlus className="size-7" strokeWidth={1.3} />
                       Unggah gambar
                       <input type="file" accept="image/*" multiple onChange={onFiles} className="sr-only" />

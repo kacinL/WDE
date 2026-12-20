@@ -67,7 +67,7 @@ export default function Checkout() {
 
   const courier = couriers.find((c) => c.id === form.courier)
   const shippingCost = cart.shipping + courier.extra
-  const total = cart.subtotal - cart.discount + shippingCost
+  const total = cart.subtotal + shippingCost
 
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value })
 
@@ -93,7 +93,6 @@ export default function Checkout() {
         email: user.email,
         items: cart.items.map((i) => ({ name: i.product.name, slug: i.product.slug, color: i.colorObj.name, qty: i.qty, price: i.product.price })),
         subtotal: cart.subtotal,
-        discount: cart.discount,
         shipping: shippingCost,
         total,
         courier: courier.name,
@@ -113,7 +112,7 @@ export default function Checkout() {
 
   return (
     <div className="container-page py-10">
-      <Link to="/keranjang" className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-olive-700 hover:text-terracotta-600">
+      <Link to="/keranjang" className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-olive-700">
         <ArrowLeft className="size-4" strokeWidth={1.5} /> Kembali ke keranjang
       </Link>
       <h1 className="mb-8 font-serif text-4xl font-semibold sm:text-5xl">Pembayaran</h1>
@@ -157,8 +156,8 @@ export default function Checkout() {
               {couriers.map((c) => (
                 <label
                   key={c.id}
-                  className={`flex cursor-pointer items-center gap-4 rounded-2xl border p-4 transition ${
-                    form.courier === c.id ? 'border-olive-600 bg-olive-600/5' : 'border-cream-300 hover:border-olive-400'
+                  className={`flex cursor-pointer items-center gap-4 rounded-2xl border p-4 ${
+                    form.courier === c.id ? 'border-olive-600 bg-olive-600/5' : 'border-cream-300'
                   }`}
                 >
                   <input type="radio" name="courier" value={c.id} checked={form.courier === c.id} onChange={set('courier')} className="size-4 accent-olive-600" />
@@ -180,8 +179,8 @@ export default function Checkout() {
               {payments.map(({ id, name, desc, Icon }) => (
                 <label
                   key={id}
-                  className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 transition ${
-                    form.payment === id ? 'border-olive-600 bg-olive-600/5' : 'border-cream-300 hover:border-olive-400'
+                  className={`flex cursor-pointer items-start gap-3 rounded-2xl border p-4 ${
+                    form.payment === id ? 'border-olive-600 bg-olive-600/5' : 'border-cream-300'
                   }`}
                 >
                   <input type="radio" name="payment" value={id} checked={form.payment === id} onChange={set('payment')} className="mt-1 size-4 accent-olive-600" />
@@ -220,12 +219,6 @@ export default function Checkout() {
               <dt className="text-muted">Sub Total</dt>
               <dd className="font-semibold">{formatRupiah(cart.subtotal)}</dd>
             </div>
-            {cart.discount > 0 && (
-              <div className="flex justify-between text-olive-700">
-                <dt>Diskon</dt>
-                <dd className="font-semibold">−{formatRupiah(cart.discount)}</dd>
-              </div>
-            )}
             <div className="flex justify-between">
               <dt className="text-muted">Ongkos Kirim ({courier.name})</dt>
               <dd className="font-semibold">{shippingCost ? formatRupiah(shippingCost) : 'Gratis'}</dd>

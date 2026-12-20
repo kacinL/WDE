@@ -39,7 +39,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-2.5 text-sm">
             {menu.map((m) => (
               <li key={m.to}>
-                <Link to={m.to} className="text-cream-200/85 transition hover:text-terracotta-300">
+                <Link to={m.to} className="text-cream-200/85">
                   {m.label}
                 </Link>
               </li>
@@ -52,7 +52,7 @@ export default function Footer() {
           <ul className="mt-4 space-y-2.5 text-sm">
             {layanan.map((m) => (
               <li key={m.to}>
-                <Link to={m.to} className="text-cream-200/85 transition hover:text-terracotta-300">
+                <Link to={m.to} className="text-cream-200/85">
                   {m.label}
                 </Link>
               </li>
@@ -70,7 +70,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noreferrer"
                 aria-label={label}
-                className="flex size-11 items-center justify-center rounded-full border border-cream-200/30 text-cream-100 transition hover:border-terracotta-400 hover:bg-terracotta-500"
+                className="flex size-11 items-center justify-center rounded-full border border-cream-200/30 text-cream-100"
               >
                 <Icon className="size-5" />
               </a>
@@ -84,7 +84,7 @@ export default function Footer() {
               <Phone className="size-4 shrink-0" strokeWidth={1.5} /> +62 812-3456-7890
             </li>
             <li className="flex items-center gap-2">
-              <MapPin className="size-4 shrink-0" strokeWidth={1.5} /> Jakarta Barat, Indonesia
+              <MapPin className="size-4 shrink-0" strokeWidth={1.5} /> Alam Sutera, Tangerang, Indonesia
             </li>
           </ul>
         </div>

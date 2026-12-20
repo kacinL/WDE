@@ -48,7 +48,7 @@ Navbar dan Footer tampil di semua halaman (`src/App.jsx` → `Layout`).
 src/
   components/   Navbar, Footer, ProductCard, ProductArt (ilustrasi), Icons, ui, AuthShell
   context/      CartContext, AuthContext, ToastContext
-  data/         products.js (data dummy), shop.js (promo & ongkir)
+  data/         products.js (data dummy), shop.js (ongkir)
   pages/        semua halaman
   utils/        format rupiah, validasi, localStorage
 ```
@@ -58,7 +58,6 @@ src/
 - **Data & login masih tiruan (mock).** Keranjang, akun, pesanan, dan request disimpan di `localStorage` browser, belum ada backend.
 - **Gambar produk** saat ini memakai ilustrasi SVG otomatis. Untuk memakai foto asli, simpan fotonya di `public/images/` lalu isi field `images` di `src/data/products.js`, misalnya `images: ['/images/tas-rajut-1.jpg']`.
   Foto hero diatur lewat `HERO_IMAGE` di `src/pages/Home.jsx`.
-- **Kode promo contoh**: `TANGANKITA10` (diskon 10%) dan `KADOUNIK` (potongan Rp25.000, minimal belanja Rp150.000).
 - **Gratis ongkir** untuk belanja minimal Rp300.000.
 - **Hosting statis** tanpa pengaturan rewrite (mis. GitHub Pages): build dengan `VITE_HASH_ROUTER=true npm run build`.
 # WDE
