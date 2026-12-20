@@ -55,7 +55,7 @@ src/
 ## Catatan prototipe
 
 - **Data & login masih tiruan (mock).** Keranjang, akun, pesanan, dan request disimpan di `localStorage` browser, belum ada backend.
-- **Gambar produk** saat ini memakai ilustrasi SVG otomatis. Untuk memakai foto asli, simpan fotonya di `public/images/` lalu isi field `images` di `src/data/products.js`, misalnya `images: ['/images/tas-rajut-1.jpg']`.
+- **Gambar produk** memakai foto contoh dari [Pexels](https://www.pexels.com/license/) (daftar `PHOTOS` di `src/data/products.js`). Untuk memakai foto produk asli, simpan fotonya di `public/images/` lalu isi field `images` produk tersebut, misalnya `images: ['/images/tas-rajut-1.jpg']`.
   Foto hero diatur lewat `HERO_IMAGE` di `src/pages/Home.jsx`.
 - **Ongkos kirim** Reguler flat Rp15.000 (Ekspres +Rp20.000, Same Day +Rp35.000).
 - **Hosting statis** tanpa pengaturan rewrite (mis. GitHub Pages): build dengan `VITE_HASH_ROUTER=true npm run build`.

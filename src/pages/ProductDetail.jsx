@@ -31,6 +31,8 @@ function ProductView({ product }) {
   const [qty, setQty] = useState(1)
   const [view, setView] = useState(0)
   const [tab, setTab] = useState('deskripsi')
+  // Foto asli: tampilkan thumbnail sebanyak foto yang ada. Ilustrasi: 4 sudut pandang.
+  const views = product.images.length ? product.images.map((_, i) => i) : [0, 1, 2, 3]
 
   const category = getCategory(product.category)
   const related = products.filter((p) => p.category === product.category && p.id !== product.id)
@@ -60,8 +62,9 @@ function ProductView({ product }) {
       <div className="mt-8 grid gap-10 lg:grid-cols-2 lg:gap-14">
         {/* Galeri: thumbnail di kiri, gambar utama di kanan */}
         <div className="flex flex-col-reverse gap-4 sm:flex-row">
+          {views.length > 1 && (
           <div className="flex gap-3 sm:flex-col">
-            {[0, 1, 2, 3].map((v) => (
+            {views.map((v) => (
               <button
                 key={v}
                 onClick={() => setView(v)}
@@ -74,6 +77,7 @@ function ProductView({ product }) {
               </button>
             ))}
           </div>
+          )}
           <div className="aspect-square flex-1 overflow-hidden rounded-3xl shadow-card">
             <ProductImage product={product} color={color.hex} variant={view} className="h-full w-full" />
           </div>

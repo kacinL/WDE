@@ -306,7 +306,7 @@ export default function ProductArt({ product, color, variant = 0, className = ''
 
 // Komponen gambar produk: memakai foto asli bila tersedia, jika tidak memakai ilustrasi.
 export function ProductImage({ product, color, variant = 0, className = '' }) {
-  const src = product.images?.[variant] || (variant === 0 ? product.images?.[0] : null)
+  const src = product.images?.[variant] || product.images?.[0]
   if (src) {
     return <img src={src} alt={product.name} className={`object-cover ${className}`} loading="lazy" />
   }

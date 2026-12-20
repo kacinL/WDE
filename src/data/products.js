@@ -34,7 +34,38 @@ const C = {
   marun: { name: 'Marun', hex: '#7E3B32' },
 }
 
-const p = (o) => ({ images: [], ...o })
+// Foto produk dari Pexels (https://www.pexels.com/license/) — bebas dipakai, tanpa atribusi wajib.
+// Kunci = slug produk, nilai = ID foto Pexels (lihat di https://www.pexels.com/photo/<ID>/).
+// Untuk memakai foto sendiri, isi field `images` di produk, mis. images: ['/images/tas-rajut-1.jpg'].
+const PHOTOS = {
+  'tas-rajut-granny-square': 33853684,
+  'boneka-amigurumi-kelinci': 17357483,
+  'tatakan-gelas-rajut': 10257247,
+  'keranjang-rotan-serbaguna': 9695849,
+  'tas-rotan-bulat-bali': 5211546,
+  'lampu-gantung-anyaman-rotan': 3554241,
+  'pouch-patchwork-jahit-tangan': 3850493,
+  'bantal-sulam-bunga': 34220311,
+  'tote-bag-kanvas-sulam': 9587440,
+  'gantungan-kunci-felting-kucing': 40987769,
+  'bros-felting-jamur': 40233232,
+  'mobile-bayi-felting-awan': 234137,
+  'syal-tenun-ikat-sumba': 34134364,
+  'taplak-meja-tenun-lurik': 6634704,
+  'selendang-songket-palembang': 37838554,
+  'wall-hanging-macrame-boho': 16820437,
+  'gantungan-pot-macrame': 6471700,
+  'tirai-macrame-mini': 15527033,
+  'poster-cukil-kayu-sawah': 5641904,
+  'kartu-ucapan-linocut': 3838322,
+  'tote-bag-sablon-manual': 1509308,
+  'vas-gerabah-kasongan': 27584197,
+  'set-cangkir-keramik-glasir': 18702612,
+  'pot-tanah-liat-mini': 2478231,
+}
+const pexels = (id) => `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop`
+
+const p = (o) => ({ ...o, images: o.images ?? (PHOTOS[o.slug] ? [pexels(PHOTOS[o.slug])] : []) })
 
 export const products = [
   // ---------------- Crochet ----------------
