@@ -1,6 +1,6 @@
 import { Clock, PackageCheck, RotateCcw, Truck } from 'lucide-react'
 import { PageBanner } from '../components/ui'
-import { FREE_SHIPPING_MIN, SHIPPING_FLAT } from '../data/shop'
+import { SHIPPING_FLAT } from '../data/shop'
 import { formatRupiah } from '../utils/format'
 
 const services = [
@@ -21,7 +21,7 @@ export default function Delivery() {
       <PageBanner
         eyebrow="Delivery"
         title="Informasi Pengiriman"
-        subtitle={`Kami mengirim ke seluruh Indonesia. Gratis ongkir reguler untuk belanja minimal ${formatRupiah(FREE_SHIPPING_MIN)}.`}
+        subtitle="Kami mengirim ke seluruh Indonesia dengan pilihan layanan Reguler, Ekspres, dan Same Day."
       />
 
       <section className="container-page pt-14">

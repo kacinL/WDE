@@ -166,7 +166,7 @@ export default function Checkout() {
                     <p className="font-semibold">{c.name}</p>
                     <p className="text-xs text-muted">Estimasi tiba {c.eta}</p>
                   </div>
-                  <p className="text-sm font-semibold">{formatRupiah(cart.shipping + c.extra) === 'Rp0' ? 'Gratis' : formatRupiah(cart.shipping + c.extra)}</p>
+                  <p className="text-sm font-semibold">{formatRupiah(cart.shipping + c.extra)}</p>
                 </label>
               ))}
             </div>
@@ -221,7 +221,7 @@ export default function Checkout() {
             </div>
             <div className="flex justify-between">
               <dt className="text-muted">Ongkos Kirim ({courier.name})</dt>
-              <dd className="font-semibold">{shippingCost ? formatRupiah(shippingCost) : 'Gratis'}</dd>
+              <dd className="font-semibold">{formatRupiah(shippingCost)}</dd>
             </div>
           </dl>
           <div className="mt-5 flex items-baseline justify-between border-t border-cream-300 pt-5">

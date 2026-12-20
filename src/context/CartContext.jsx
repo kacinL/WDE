@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
 import { products } from '../data/products'
 import { storage } from '../utils/storage'
-import { SHIPPING_FLAT, FREE_SHIPPING_MIN } from '../data/shop'
+import { SHIPPING_FLAT } from '../data/shop'
 
 const CartContext = createContext(null)
 
@@ -45,7 +45,7 @@ export function CartProvider({ children }) {
   const count = detailed.reduce((s, i) => s + i.qty, 0)
   const subtotal = detailed.reduce((s, i) => s + i.lineTotal, 0)
 
-  const shipping = subtotal === 0 || subtotal >= FREE_SHIPPING_MIN ? 0 : SHIPPING_FLAT
+  const shipping = subtotal === 0 ? 0 : SHIPPING_FLAT
 
   const value = {
     items: detailed,

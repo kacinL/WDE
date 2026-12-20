@@ -3,7 +3,6 @@ import { ArrowRight, ShoppingCart, Trash2 } from 'lucide-react'
 import { ProductImage } from '../components/ProductArt'
 import { QuantityStepper } from '../components/ui'
 import { useCart } from '../context/CartContext'
-import { FREE_SHIPPING_MIN } from '../data/shop'
 import { useAuth } from '../context/AuthContext'
 import { formatRupiah } from '../utils/format'
 
@@ -29,8 +28,6 @@ export default function Cart() {
       </div>
     )
   }
-
-  const toFree = FREE_SHIPPING_MIN - cart.subtotal
 
   return (
     <div className="container-page py-10">
@@ -94,14 +91,9 @@ export default function Cart() {
               </div>
               <div className="flex justify-between">
                 <dt className="text-muted">Ongkos Kirim</dt>
-                <dd className="font-semibold">{cart.shipping ? formatRupiah(cart.shipping) : 'Gratis'}</dd>
+                <dd className="font-semibold">{formatRupiah(cart.shipping)}</dd>
               </div>
             </dl>
-            {toFree > 0 && (
-              <p className="mt-4 rounded-xl bg-cream-200 px-4 py-2.5 text-xs text-olive-800">
-                Tambah {formatRupiah(toFree)} lagi untuk <b>gratis ongkir</b>.
-              </p>
-            )}
             <div className="mt-5 flex items-baseline justify-between border-t border-cream-300 pt-5">
               <span className="font-serif text-xl font-semibold">Total</span>
               <span className="price text-2xl">{formatRupiah(cart.total)}</span>

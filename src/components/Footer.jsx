@@ -10,7 +10,6 @@ const menu = [
   { to: '/tentang-kami', label: 'About Us' },
 ]
 const layanan = [
-  { to: '/faq', label: 'FAQ' },
   { to: '/pengiriman', label: 'Delivery' },
   { to: '/request-design', label: 'Request' },
 ]

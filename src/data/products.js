@@ -270,12 +270,6 @@ export const products = [
   }),
 ]
 
-// Ulasan contoh (dummy) untuk halaman detail produk
-export const sampleReviews = [
-  { name: 'Nadia P.', rating: 5, date: '12 Nov 2026', text: 'Hasilnya rapi banget, warnanya persis seperti di foto. Dibungkus cantik juga, cocok buat kado.' },
-  { name: 'Rizky A.', rating: 5, date: '3 Nov 2026', text: 'Beli buat hadiah ulang tahun pacar, dia suka sekali. Pengiriman cepat dan aman.' },
-  { name: 'Clara W.', rating: 4, date: '28 Okt 2026', text: 'Kualitas bagus dan terasa handmade. Ukurannya sedikit lebih kecil dari bayangan saya, tapi tetap puas.' },
-]
 
 export const getProduct = (slug) => products.find((x) => x.slug === slug)
 export const getCategory = (slug) => categories.find((c) => c.slug === slug)

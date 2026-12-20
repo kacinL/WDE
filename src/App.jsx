@@ -14,7 +14,6 @@ import Register from './pages/Register'
 import Profile from './pages/Profile'
 import RequestDesign from './pages/RequestDesign'
 import About from './pages/About'
-import Faq from './pages/Faq'
 import Delivery from './pages/Delivery'
 import NotFound from './pages/NotFound'
 
@@ -76,7 +75,6 @@ export default function App() {
         />
         <Route path="/request-design" element={<RequestDesign />} />
         <Route path="/tentang-kami" element={<About />} />
-        <Route path="/faq" element={<Faq />} />
         <Route path="/pengiriman" element={<Delivery />} />
         <Route path="*" element={<NotFound />} />
       </Route>

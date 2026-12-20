@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Clock, HandHeart, MapPin, Ruler, ShoppingBag, Truck, Palette as PaletteIcon, Layers } from 'lucide-react'
-import { getCategory, getProduct, products, sampleReviews } from '../data/products'
+import { getCategory, getProduct, products } from '../data/products'
 import { ProductImage } from '../components/ProductArt'
 import ProductCard from '../components/ProductCard'
 import { Breadcrumb, QuantityStepper, SectionHeader, StarRating } from '../components/ui'
-import { formatRupiah, initials } from '../utils/format'
+import { formatRupiah } from '../utils/format'
 import { useCart } from '../context/CartContext'
 import { useToast } from '../context/ToastContext'
 import NotFound from './NotFound'
@@ -13,7 +13,6 @@ import NotFound from './NotFound'
 const tabs = [
   { id: 'deskripsi', label: 'Deskripsi' },
   { id: 'detail', label: 'Detail Produk' },
-  { id: 'ulasan', label: 'Ulasan' },
 ]
 
 export default function ProductDetail() {
@@ -86,9 +85,6 @@ function ProductView({ product }) {
           <h1 className="mt-2 font-serif text-4xl leading-tight font-semibold sm:text-5xl">{product.name}</h1>
           <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm text-muted">
             <StarRating value={product.rating} showValue />
-            <button onClick={() => setTab('ulasan')} className="underline-offset-4">
-              {product.reviews} ulasan
-            </button>
             <span>•</span>
             <span>{product.sold} terjual</span>
           </div>
@@ -172,7 +168,6 @@ function ProductView({ product }) {
               }`}
             >
               {t.label}
-              {t.id === 'ulasan' && ` (${product.reviews})`}
             </button>
           ))}
         </div>
@@ -212,36 +207,6 @@ function ProductView({ product }) {
             </dl>
           )}
 
-          {tab === 'ulasan' && (
-            <div>
-              <div className="mb-6 flex items-center gap-6 rounded-2xl bg-cream-50 p-5 shadow-card">
-                <p className="font-serif text-5xl font-semibold">{product.rating.toFixed(1)}</p>
-                <div>
-                  <StarRating value={product.rating} size="size-5" />
-                  <p className="mt-1 text-sm text-muted">Berdasarkan {product.reviews} ulasan pembeli</p>
-                </div>
-              </div>
-              <ul className="space-y-5">
-                {sampleReviews.map((r) => (
-                  <li key={r.name} className="border-b border-cream-300 pb-5">
-                    <div className="flex items-center gap-3">
-                      <span className="flex size-10 items-center justify-center rounded-full bg-olive-600 text-sm font-semibold text-cream-50">
-                        {initials(r.name)}
-                      </span>
-                      <div>
-                        <p className="text-sm font-semibold">{r.name}</p>
-                        <p className="text-xs text-muted">{r.date}</p>
-                      </div>
-                    </div>
-                    <div className="mt-3">
-                      <StarRating value={r.rating} size="size-3.5" />
-                    </div>
-                    <p className="mt-2 text-sm leading-relaxed text-muted">{r.text}</p>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
         </div>
       </section>
 

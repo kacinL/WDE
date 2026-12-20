@@ -1,3 +1,2 @@
-// Pengaturan ongkos kirim
+// Pengaturan ongkos kirim (flat untuk layanan Reguler)
 export const SHIPPING_FLAT = 15000
-export const FREE_SHIPPING_MIN = 300000
